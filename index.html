@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cheesy Crazy Cefe — Ultra Animated</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Cinzel:wght@400;700;900&family=Raleway:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Cheesy Crazy</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Crafting your experience…</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NOISE -->
+<div id="noise"></div>
+
+<!-- PARTICLES -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Cheesy Crazy Cefe</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#dishes">Menu</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve Table</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="blob-wrap">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      ✦ Premium Fine Dining
+      <span class="eyebrow-line r"></span>
+    </div>
+    <h1 class="hero-title">
+      Experience<br><span class="gold-word">Culinary</span><br>Excellence
+    </h1>
+    <p class="hero-sub">Cheesy Crazy brings authentic North Indian flavors to your table — where ancient spice wisdom meets modern culinary artistry.</p>
+    <div class="hero-btns">
+      <button class="btn-glow" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book A Table</button>
+      <button class="btn-ghost" onclick="document.getElementById('dishes').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+    </div>
+    <div class="hero-3d-strip">
+      <div class="strip-inner">
+        <div class="img3d"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&q=80" alt=""/><div class="label3d">Biryani</div></div>
+        <div class="img3d"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt=""/><div class="label3d">Tikka</div></div>
+        <div class="img3d"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80" alt=""/><div class="label3d">Dal</div></div>
+        <div class="img3d"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80" alt=""/><div class="label3d">Naan</div></div>
+        <div class="img3d"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&q=80" alt=""/><div class="label3d">Kabab</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Hyderabadi Biryani</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Paneer Tikka</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Dal Makhani</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Seekh Kabab</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Gulab Jamun</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Chicken Korma</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Shahi Paneer</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Tandoori Naan</span><span class="ticker-dot">✦</span>
+    <!-- repeat -->
+    <span class="ticker-item">Hyderabadi Biryani</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Paneer Tikka</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Dal Makhani</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Seekh Kabab</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Gulab Jamun</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Chicken Korma</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Shahi Paneer</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Tandoori Naan</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- DISHES -->
+<section id="dishes">
+  <div class="s-label" data-reveal="up"><i></i>✦ Our Signature Menu<i class="r"></i></div>
+  <h2 class="s-title" data-reveal="up">3D Dish Showcase</h2>
+  <p class="s-sub" data-reveal="up">Hover over each dish to experience the 3D depth — crafted with passion, served with perfection.</p>
+  <div class="dishes-3d-grid">
+    <div class="dish3d-card" data-reveal="up" style="--d:0s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Chef's Special</span>
+        <div class="dish3d-name">Hyderabadi Biryani</div>
+        <div class="dish3d-price">₹320 – ₹480</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+    <div class="dish3d-card" data-reveal="up" style="--d:.12s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Veg</span>
+        <div class="dish3d-name">Paneer Tikka</div>
+        <div class="dish3d-price">₹220 – ₹300</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+    <div class="dish3d-card" data-reveal="up" style="--d:.24s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Classic</span>
+        <div class="dish3d-name">Dal Makhani</div>
+        <div class="dish3d-price">₹180 – ₹240</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+    <div class="dish3d-card" data-reveal="up" style="--d:.36s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Popular</span>
+        <div class="dish3d-name">Tandoori Naan</div>
+        <div class="dish3d-price">₹40 – ₹80</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+    <div class="dish3d-card" data-reveal="up" style="--d:.48s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Dessert</span>
+        <div class="dish3d-name">Gulab Jamun</div>
+        <div class="dish3d-price">₹80 – ₹140</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+    <div class="dish3d-card" data-reveal="up" style="--d:.6s">
+      <img class="dish3d-img" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt=""/>
+      <div class="dish3d-body">
+        <span class="dish3d-tag">Non-Veg</span>
+        <div class="dish3d-name">Seekh Kabab</div>
+        <div class="dish3d-price">₹260 – ₹380</div>
+        <button class="dish3d-btn">Order Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE.JS 3D MODEL SECTION -->
+<div id="threejs-section">
+  <canvas id="threejs-canvas"></canvas>
+  <div class="threejs-overlay">
+    <h2 data-reveal="up">A Legacy of Authentic Flavors</h2>
+    <p data-reveal="up">Experience the artistry in every meal</p>
+  </div>
+</div>
+
+<!-- 3D SCROLL IMAGES -->
+<section id="scroll3d" style="padding:110px 0;">
+  <div class="scroll3d-title-wrap">
+    <div class="s-label" data-reveal="up"><i></i>✦ Our Gallery<i class="r"></i></div>
+    <h2 class="s-title" data-reveal="up">3D Scroll Experience</h2>
+    <p class="s-sub" data-reveal="up">Drag to explore our world — a visual journey through flavors and moments.</p>
+  </div>
+  <div class="scroll3d-track" id="scroll3dTrack">
+    <div class="scroll3d-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Fine Dining Hall</div><div class="s3d-sub">Premium Ambiance</div></div>
+    </div>
+    <div class="scroll3d-item">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Master Chef at Work</div><div class="s3d-sub">Culinary Artistry</div></div>
+    </div>
+    <div class="scroll3d-item active">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Elegant Interior</div><div class="s3d-sub">Warm Atmosphere</div></div>
+    </div>
+    <div class="scroll3d-item">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Seasonal Creations</div><div class="s3d-sub">Fresh Every Day</div></div>
+    </div>
+    <div class="scroll3d-item">
+      <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Craft Beverages</div><div class="s3d-sub">Signature Drinks</div></div>
+    </div>
+    <div class="scroll3d-item">
+      <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=700&q=80" alt=""/>
+      <div class="s3d-info"><div class="s3d-title">Signature Biryani</div><div class="s3d-sub">Heritage Recipe</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR SCROLL SECTION / STORY -->
+<section id="story">
+  <div class="color-blobs-bg">
+    <div class="cbg cbg1"></div><div class="cbg cbg2"></div><div class="cbg cbg3"></div>
+  </div>
+  <div class="story-left" data-reveal="left">
+    <div class="story-img-wrap">
+      <div class="story-glow"></div>
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant Interior"/>
+      <div class="float-stat s1">
+        <div class="float-num">4.9⭐</div>
+        <div class="float-label">Customer Rating</div>
+      </div>
+      <div class="float-stat s2">
+        <div class="float-num">10+</div>
+        <div class="float-label">Years Legacy</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-right" data-reveal="right">
+    <div class="s-label"><i></i>✦ Our Story</div>
+    <h2 class="s-title">Cheesy Crazy: A Legacy<br>of Authentic Flavors</h2>
+    <div class="story-divider"></div>
+    <p>Born from a deep respect for North Indian culinary heritage, Cheesy Crazy has been serving Farrukabad's finest families for over a decade. Every recipe carries the warmth of generations past — the same spices, the same love, the same fire.</p>
+    <p>Our master chefs blend ancient tandoor traditions with modern artistry — ensuring every plate is both a memory and a revelation. From our slow-cooked gravies to our charcoal-kissed kababs, every bite tells our story.</p>
+    <button class="btn-glow" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve Your Spot</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="s-label" data-reveal="up"><i></i>✦ By The Numbers<i class="r"></i></div>
+  <h2 class="s-title" data-reveal="up">Why Choose Cheesy Crazy?</h2>
+  <div class="stats-row">
+    <div class="stat-box" data-reveal="up">
+      <span class="stat-icon">⭐</span>
+      <div class="stat-num" data-count="4.5" data-decimal="1">0</div>
+      <div class="stat-label">Customer Rating</div>
+    </div>
+    <div class="stat-box" data-reveal="up">
+      <span class="stat-icon">🏆</span>
+      <div><span class="stat-num" data-count="10">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-box" data-reveal="up">
+      <span class="stat-icon">🍽️</span>
+      <div><span class="stat-num" data-count="50">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Signature Dishes</div>
+    </div>
+    <div class="stat-box" data-reveal="up">
+      <span class="stat-icon">😊</span>
+      <div><span class="stat-num" data-count="5000">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Happy Guests</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="s-label" data-reveal="up"><i></i>✦ Guest Voices<i class="r"></i></div>
+  <h2 class="s-title" data-reveal="up">What Our Guests Say</h2>
+  <p class="s-sub" data-reveal="up">Real stories from real diners who experienced the Cheesy Crazy difference.</p>
+  <div class="reviews-masonry">
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The biryani is a symphony of spices — each grain perfectly cooked, each bite an adventure. I've travelled across India and this is genuinely top 3."</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=11" alt=""/></div>
+        <div><div class="rev-name">Rajesh Kumar</div><div class="rev-loc">Food Critic, Farrukabad</div></div>
+      </div>
+    </div>
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"We hosted our 25th anniversary here. The private dining setup, the personalized menu, the warm service — everything was beyond perfect. Unforgettable!"</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=5" alt=""/></div>
+        <div><div class="rev-name">Priya Singh</div><div class="rev-loc">Regular Guest, Farrukabad</div></div>
+      </div>
+    </div>
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★☆</div>
+      <p class="rev-text">"The dal makhani has ruined every other restaurant for me. Rich, buttery, perfectly balanced. My corporate team orders from Cheesy Crazy every Friday."</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=33" alt=""/></div>
+        <div><div class="rev-name">Amit Verma</div><div class="rev-loc">Business Executive</div></div>
+      </div>
+    </div>
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The seekh kababs are worth the drive from Kanpur alone. Juicy, perfectly charred, served with their house-made mint chutney that should be bottled and sold."</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=44" alt=""/></div>
+        <div><div class="rev-name">Neha Patel</div><div class="rev-loc">Food Blogger</div></div>
+      </div>
+    </div>
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Ambiance is ethereal at night — warm lanterns, soft music, the aroma of spices. It feels like dining in a Mughal haveli. Truly 5-star experience."</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=53" alt=""/></div>
+        <div><div class="rev-name">Vikram Singh</div><div class="rev-loc">Interior Designer</div></div>
+      </div>
+    </div>
+    <div class="rev-card" data-reveal="up">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Gulab jamun is perfection — soft, soaked, warm. My children now refuse dessert anywhere else. Cheesy Crazy has spoiled us in the best possible way!"</p>
+      <div class="rev-person">
+        <div class="rev-avatar"><img src="https://i.pravatar.cc/80?img=22" alt=""/></div>
+        <div><div class="rev-name">Sunita Mehta</div><div class="rev-loc">Family Diner</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="s-label" data-reveal="up"><i></i>✦ Visual Journey<i class="r"></i></div>
+  <h2 class="s-title" data-reveal="up">Gallery &amp; Moments</h2>
+  <p class="s-sub" data-reveal="up">Click any image to immerse yourself in the world of Cheesy Crazy.</p>
+  <div class="gal-grid" data-reveal="scale">
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Fine Dining</div><div class="gal-sub">Premium Experience</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Elegant Interior</div><div class="gal-sub">Curated Ambiance</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Chef's Craft</div><div class="gal-sub">Behind The Kitchen</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Seasonal Menu</div><div class="gal-sub">Fresh Ingredients</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1544148103-0773bf10d330?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Craft Bar</div><div class="gal-sub">Signature Beverages</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1596797038530-2c107229654b?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Heritage Biryani</div><div class="gal-sub">Timeless Recipe</div></div>
+    </div>
+    <div class="gal-item" onclick="openModal('https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt=""/>
+      <div class="gal-overlay"><div class="gal-title">Seekh Perfection</div><div class="gal-sub">Tandoor Mastery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-left" data-reveal="left">
+    <div class="s-label"><i></i>✦ Reserve Your Table</div>
+    <h2 class="s-title">Book Your<br>Table Now</h2>
+    <div class="story-divider" style="width:80px;height:2px;background:linear-gradient(90deg,var(--gold),var(--red));margin:24px 0;"></div>
+    <p>Reserve your table at Cheesy Crazy and step into a world of culinary excellence. Our team is ready to craft your perfect dining moment — from intimate dinners to grand celebrations.</p>
+    <img class="bk-img" src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=80" alt="Dining"/>
+  </div>
+  <div class="booking-form" data-reveal="right">
+    <div class="form-row">
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="Enter your name"/></div>
+      <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Date</label><input type="date"/></div>
+      <div class="fg"><label>Time</label><input type="time"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg">
+        <label>Guests</label>
+        <select><option>1 Person</option><option>2 Persons</option><option>3–4 Persons</option><option>5–6 Persons</option><option>7+ Persons</option></select>
+      </div>
+      <div class="fg">
+        <label>Occasion</label>
+        <select><option>Regular Dining</option><option>Birthday</option><option>Anniversary</option><option>Corporate</option><option>Family Gathering</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>Special Requests</label><textarea placeholder="Dietary needs, seating preferences…"></textarea></div>
+    <button class="submit-btn" id="submitBtn">Confirm Reservation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <div class="logo">Cheesy Crazy Cefe</div>
+      <p>Bringing authentic North Indian culinary excellence to Farrukabad since 2014. Every meal crafted with generations of love and tradition.</p>
+    </div>
+    <div class="ft-col"><h4>Navigate</h4><ul><li><a href="#hero">Home</a></li><li><a href="#dishes">Menu</a></li><li><a href="#story">Our Story</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div class="ft-col"><h4>Dining</h4><ul><li><a href="#">Table Booking</a></li><li><a href="#">Private Events</a></li><li><a href="#">Takeaway</a></li><li><a href="#">Catering</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+    <div class="ft-col"><h4>Contact</h4><ul><li><a href="#">Farrukabad, UP</a></li><li><a href="#">+91 98765 43210</a></li><li><a href="#">info@Cheesy Crazy.in</a></li><li><a href="#">Mon–Sun: 11am–11pm</a></li></ul></div>
+    <div class="ft-col"><h4>Follow Us</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2026 Cheesy Crazy Cefe. All rights reserved. Crafted with ❤️</p>
+    <div class="ft-social">
+      <a href="#">f</a><a href="#">in</a><a href="#">yt</a><a href="#">wa</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <button class="modal-x" onclick="closeModal()">✕</button>
+  <img id="modal-img" src="" alt=""/>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
